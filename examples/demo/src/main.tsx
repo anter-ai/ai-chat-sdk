@@ -1,7 +1,7 @@
 import { StrictMode, useMemo } from "react";
 import { createRoot } from "react-dom/client";
-import { ChatProvider, ChatShell, registerSlashCommand } from "@anter/ai-chat-sdk";
-import "@anter/ai-chat-sdk/styles.css";
+import { ChatProvider, ChatShell, registerSlashCommand } from "@anter-ai/ai-chat-sdk";
+import "@anter-ai/ai-chat-sdk/styles.css";
 import { createDemoAdapter } from "./adapter";
 import { DemoEmptyState } from "./empty-state";
 import { parseScene, sessionIdForScene } from "./scenes";

@@ -8,7 +8,7 @@ import {
   useSources,
   useChat,
   type ChatAdapter,
-} from "@anter/ai-chat-sdk";
+} from "@anter-ai/ai-chat-sdk";
 
 interface MinimalCustomChatExampleProps {
   adapter: ChatAdapter;

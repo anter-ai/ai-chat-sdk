@@ -1,6 +1,6 @@
 # Architecture Overview
 
-This document outlines the architecture, package entry points, layer boundaries, and extension design of `@anter/ai-chat-sdk`.
+This document outlines the architecture, package entry points, layer boundaries, and extension design of `@anter-ai/ai-chat-sdk`.
 
 ## Core Philosophy: The Agnostic Contract
 
@@ -19,7 +19,7 @@ The SDK is **100% industry-agnostic**. The core UI (`src/ui`), state hooks (`src
      ▼                                               ▼
 ┌─────────────────────────┐             ┌─────────────────────────┐
 │     UI Entry Point      │             │  Headless Entry Point   │
-│ `@anter/ai-chat-sdk/ui` │             │`@anter/ai-chat-sdk/head`│
+│ `@anter-ai/ai-chat-sdk/ui` │             │`@anter-ai/ai-chat-sdk/head`│
 └────────────┬────────────┘             └────────────┬────────────┘
              │                                       │
              └───────────────────┬───────────────────┘
@@ -66,9 +66,9 @@ The SDK is **100% industry-agnostic**. The core UI (`src/ui`), state hooks (`src
 
 ## Build Entry Points
 
-| Entry Point                   | Description                          | Output Files                                         |
-| ----------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| `@anter/ai-chat-sdk`          | Full package (UI + Headless + Types) | `dist/index.js`, `dist/index.d.ts`                   |
-| `@anter/ai-chat-sdk/ui`       | React UI components                  | `dist/ui/index.js`, `dist/ui/index.d.ts`             |
-| `@anter/ai-chat-sdk/headless` | Pure React state hooks & context     | `dist/headless/index.js`, `dist/headless/index.d.ts` |
-| `@anter/ai-chat-sdk/types`    | TypeScript interfaces & types        | `dist/headless/types/index.d.ts`                     |
+| Entry Point                      | Description                          | Output Files                                         |
+| -------------------------------- | ------------------------------------ | ---------------------------------------------------- |
+| `@anter-ai/ai-chat-sdk`          | Full package (UI + Headless + Types) | `dist/index.js`, `dist/index.d.ts`                   |
+| `@anter-ai/ai-chat-sdk/ui`       | React UI components                  | `dist/ui/index.js`, `dist/ui/index.d.ts`             |
+| `@anter-ai/ai-chat-sdk/headless` | Pure React state hooks & context     | `dist/headless/index.js`, `dist/headless/index.d.ts` |
+| `@anter-ai/ai-chat-sdk/types`    | TypeScript interfaces & types        | `dist/headless/types/index.d.ts`                     |

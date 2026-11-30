@@ -1,4 +1,4 @@
-import type { MessageSource } from "@anter/ai-chat-sdk";
+import type { MessageSource } from "@anter-ai/ai-chat-sdk";
 import {
   APPROVAL_DENIED,
   APPROVAL_DONE,

@@ -1,4 +1,4 @@
-# Contributing to `@anter/ai-chat-sdk`
+# Contributing to `@anter-ai/ai-chat-sdk`
 
 Thank you for your interest in contributing. This document covers everything you need to get started — from setting up a local development environment to opening a pull request.
 
@@ -119,12 +119,12 @@ src/
 
 The layered entry points map directly to source directories:
 
-| Entry point                   | Source                        |
-| ----------------------------- | ----------------------------- |
-| `@anter/ai-chat-sdk`          | `src/index.ts`                |
-| `@anter/ai-chat-sdk/headless` | `src/headless/index.ts`       |
-| `@anter/ai-chat-sdk/adapters` | `src/adapters/index.ts`       |
-| `@anter/ai-chat-sdk/types`    | `src/headless/types/index.ts` |
+| Entry point                      | Source                        |
+| -------------------------------- | ----------------------------- |
+| `@anter-ai/ai-chat-sdk`          | `src/index.ts`                |
+| `@anter-ai/ai-chat-sdk/headless` | `src/headless/index.ts`       |
+| `@anter-ai/ai-chat-sdk/adapters` | `src/adapters/index.ts`       |
+| `@anter-ai/ai-chat-sdk/types`    | `src/headless/types/index.ts` |
 
 ---
 
@@ -230,13 +230,30 @@ PRs that touch the public API (`ChatAdapter`, `ChatConfig`, `ChatStrings`, `Chat
 
 ---
 
+## npm release preparation
+
+The package is prepared for its first public release as `@anter-ai/ai-chat-sdk`.
+The existing Git `dist` snapshots may still contain the old `@anter/ai-chat-sdk`
+package name until a new snapshot is published. Existing consumers should migrate
+only after the new npm package or a matching Git snapshot is available.
+
+Before publishing, verify npm scope access and configure the repository `NPM_TOKEN`
+secret with permission to publish this package. Merge the release changes, confirm
+`pnpm check-all` and both SDK and adapter tests pass, and create a GitHub release
+whose tag is `v` followed by the exact `package.json` version (for example `v0.1.0`).
+The npm workflow validates the tag, runs checks and tests, installs the packed SDK
+in an isolated consumer, and publishes with provenance. GitHub prereleases are not
+published to npm by this workflow; stable releases must use a stable package version.
+Publishing a stable release triggers a public npm publish; package versions cannot be overwritten. The adapter is a separate workspace package
+and is not included in this release.
+
 ## Cutting a `dist` snapshot
 
-This package is not on npm yet. Until it is, consumers install it through a plain git
+Consumers can install a published Git snapshot through a plain git
 dependency, with no build step:
 
 ```json
-"@anter/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
+"@anter-ai/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
 ```
 
 This works against a dedicated orphan branch (`dist`) that holds nothing but a prebuilt
@@ -287,7 +304,7 @@ git push -u origin dist --force-with-lease
 A second orphan branch, `dist-beta`, provides a trial channel before promotion:
 
 ```json
-"@anter/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist-beta"
+"@anter-ai/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist-beta"
 ```
 
 ```bash
@@ -306,7 +323,7 @@ JS in place and the CSS absent.
 
 Consumers pin the branch head through their own lockfile; on the `agent-builder` side that is
 `pnpm bump:ai-chat-sdk`. Once this package is published to npm, prefer a real
-`"@anter/ai-chat-sdk": "^x.y.z"` dependency instead — the git branches are an early-access
+`"@anter-ai/ai-chat-sdk": "^x.y.z"` dependency instead — the git branches are an early-access
 convenience, not a long-term distribution channel.
 
 ---
@@ -315,7 +332,7 @@ convenience, not a long-term distribution channel.
 
 Use the [Bug report](.github/ISSUE_TEMPLATE/bug_report.yml) issue template. Include:
 
-- SDK version (`npm ls @anter/ai-chat-sdk`)
+- SDK version (`npm ls @anter-ai/ai-chat-sdk`)
 - React version
 - A minimal reproduction (a codesandbox or a short code snippet is ideal)
 - What you expected vs. what you got

@@ -2,7 +2,7 @@
 name: ai-chat-sdk-mobile-dev
 description: >
   This skill should be used when building, redesigning, or reviewing
-  phone-usable UI in @anter/ai-chat-sdk so mobile is a first-class layout,
+  phone-usable UI in @anter-ai/ai-chat-sdk so mobile is a first-class layout,
   not a squeezed desktop. Triggers: "mobile", "responsive", "phone layout",
   "iOS keyboard", "safe area", "command palette", "Search", "ChatSidebar",
   "visualViewport", "full-screen sheet", "home indicator", "touch target",

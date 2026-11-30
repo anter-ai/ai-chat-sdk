@@ -11,6 +11,6 @@ export default defineConfig([
     sourcemap: true,
     clean: false,
     treeshake: true,
-    external: ["@anter/ai-chat-sdk"],
+    external: ["@anter-ai/ai-chat-sdk"],
   },
 ]);

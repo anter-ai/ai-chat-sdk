@@ -9,7 +9,7 @@ module.exports = {
       {
         // Transpile-only: type-checking is covered by `pnpm check-types` (tsc),
         // and per-file transpilation keeps the config independent of whether
-        // the @anter/ai-chat-sdk dist has been built in the current checkout.
+        // the @anter-ai/ai-chat-sdk dist has been built in the current checkout.
         diagnostics: false,
         tsconfig: {
           module: "commonjs",

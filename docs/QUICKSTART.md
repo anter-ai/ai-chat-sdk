@@ -1,4 +1,4 @@
-# Quickstart Guide (`@anter/ai-chat-sdk`)
+# Quickstart Guide (`@anter-ai/ai-chat-sdk`)
 
 Get an embeddable AI Chat UI up and running in under 5 minutes.
 
@@ -6,10 +6,10 @@ Get an embeddable AI Chat UI up and running in under 5 minutes.
 
 ## 1. Installation
 
-Install `@anter/ai-chat-sdk` alongside React peer dependencies:
+Install `@anter-ai/ai-chat-sdk` alongside React peer dependencies:
 
 ```bash
-pnpm add @anter/ai-chat-sdk react react-dom
+pnpm add @anter-ai/ai-chat-sdk react react-dom
 ```
 
 ---
@@ -19,7 +19,7 @@ pnpm add @anter/ai-chat-sdk react react-dom
 Import the SDK stylesheet at your application root:
 
 ```typescript
-import "@anter/ai-chat-sdk/styles.css";
+import "@anter-ai/ai-chat-sdk/styles.css";
 ```
 
 ---
@@ -29,7 +29,7 @@ import "@anter/ai-chat-sdk/styles.css";
 The SDK communicates with your backend via a simple `ChatAdapter` interface:
 
 ```typescript
-import type { ChatAdapter, SendMessageInput, ChatMessage } from "@anter/ai-chat-sdk/types";
+import type { ChatAdapter, SendMessageInput, ChatMessage } from "@anter-ai/ai-chat-sdk/types";
 
 export class MyBackendAdapter implements ChatAdapter {
   async *sendMessage(input: SendMessageInput): AsyncGenerator<Partial<ChatMessage>> {
@@ -47,7 +47,7 @@ Wrap your layout with `ChatProvider` and render `ChatShell`:
 
 ```tsx
 import React, { useMemo } from "react";
-import { ChatProvider, ChatShell } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatShell } from "@anter-ai/ai-chat-sdk";
 import { MyBackendAdapter } from "./my-adapter";
 
 export function App() {

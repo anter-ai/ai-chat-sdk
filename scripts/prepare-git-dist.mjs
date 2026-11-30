@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Stages a consumer-ready snapshot of @anter/ai-chat-sdk for the `dist` git branch:
+// Stages a consumer-ready snapshot of @anter-ai/ai-chat-sdk for the `dist` git branch:
 // prebuilt dist/ (JS, .d.ts, and the stylesheets), LICENSE, README.md, and a package.json
 // with devDependencies and scripts stripped out entirely.
 // That branch has no build step and nothing to resolve outside this repo,
 // so an external repo can depend on it via a plain git URL before this package is on npm:
-//   "@anter/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
+//   "@anter-ai/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
 //
 // Dropping `scripts` is what makes the branch installable: the source package.json carries
 // a `prepare` hook that rebuilds from src/, and pnpm runs `prepare` on every git dependency.

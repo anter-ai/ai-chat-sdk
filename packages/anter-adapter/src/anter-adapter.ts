@@ -9,10 +9,10 @@ import type {
   SessionList,
   SessionPatch,
   UploadFileOptions,
-} from "@anter/ai-chat-sdk/types";
-import type { MessageSource } from "@anter/ai-chat-sdk/types";
-import type { SessionWithMessages } from "@anter/ai-chat-sdk/types";
-import { registerSlashCommand } from "@anter/ai-chat-sdk";
+} from "@anter-ai/ai-chat-sdk/types";
+import type { MessageSource } from "@anter-ai/ai-chat-sdk/types";
+import type { SessionWithMessages } from "@anter-ai/ai-chat-sdk/types";
+import { registerSlashCommand } from "@anter-ai/ai-chat-sdk";
 
 // Maps SDK contextId values → Anter backend framework codes.
 const CONTEXT_ID_TO_FRAMEWORK_CODE: Record<string, string> = {

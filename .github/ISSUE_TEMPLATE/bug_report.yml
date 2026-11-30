@@ -11,7 +11,7 @@ body:
     id: sdk-version
     attributes:
       label: SDK version
-      description: Run `npm ls @anter/ai-chat-sdk` and paste the result.
+      description: Run `npm ls @anter-ai/ai-chat-sdk` and paste the result.
       placeholder: "0.1.0"
     validations:
       required: true
@@ -51,12 +51,12 @@ body:
       description: Which package export is involved?
       multiple: true
       options:
-        - "@anter/ai-chat-sdk (main)"
-        - "@anter/ai-chat-sdk/headless"
-        - "@anter/ai-chat-sdk/ui"
-        - "@anter/ai-chat-sdk/adapters"
-        - "@anter/ai-chat-sdk/types"
-        - "@anter/ai-chat-sdk/styles.css"
+        - "@anter-ai/ai-chat-sdk (main)"
+        - "@anter-ai/ai-chat-sdk/headless"
+        - "@anter-ai/ai-chat-sdk/ui"
+        - "@anter-ai/ai-chat-sdk/adapters"
+        - "@anter-ai/ai-chat-sdk/types"
+        - "@anter-ai/ai-chat-sdk/styles.css"
     validations:
       required: true
 

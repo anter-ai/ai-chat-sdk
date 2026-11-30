@@ -1,6 +1,6 @@
 # Deployment & Release Guide
 
-This document describes how to build, verify, and publish `@anter/ai-chat-sdk` packages.
+This document describes how to build, verify, and publish `@anter-ai/ai-chat-sdk` packages.
 
 ## Build Artifacts
 
@@ -34,12 +34,12 @@ pnpm check-all
 Until the package is on npm, consumers install a prebuilt orphan branch:
 
 ```json
-"@anter/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
+"@anter-ai/ai-chat-sdk": "git+https://github.com/anter-ai/ai-chat-sdk.git#dist"
 ```
 
-| Channel     | Purpose                         | How to publish                                                         |
-| ----------- | ------------------------------- | ---------------------------------------------------------------------- |
-| `dist`      | Production snapshot             | Actions → **Publish dist** → channel `dist` (or `pnpm publish:dist`)   |
+| Channel     | Purpose                         | How to publish                                                                 |
+| ----------- | ------------------------------- | ------------------------------------------------------------------------------ |
+| `dist`      | Production snapshot             | Actions → **Publish dist** → channel `dist` (or `pnpm publish:dist`)           |
 | `dist-beta` | Trial snapshot before promotion | Actions → **Publish dist** → channel `dist-beta` (or `pnpm publish:dist-beta`) |
 
 Both channels are **manual only** — [`.github/workflows/publish-dist.yml`](../.github/workflows/publish-dist.yml)

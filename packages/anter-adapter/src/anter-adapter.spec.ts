@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, jest } from "@jest/globals";
 
 // The adapter's only runtime import from the SDK; mocked so the test never
 // loads the built ESM dist.
-jest.mock("@anter/ai-chat-sdk", () => ({ registerSlashCommand: jest.fn() }));
+jest.mock("@anter-ai/ai-chat-sdk", () => ({ registerSlashCommand: jest.fn() }));
 
 import { AnterAdapter } from "./anter-adapter";
 

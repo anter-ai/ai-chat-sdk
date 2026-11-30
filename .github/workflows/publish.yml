@@ -6,6 +6,7 @@ on:
 
 jobs:
   publish:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -13,14 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with:
-          version: latest
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org/
+          cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
+      - name: Verify release tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: node -e 'const v = require("./package.json").version; if (v.includes("-") || process.env.RELEASE_TAG !== `v${v}`) throw new Error(`Expected release tag v${v}`)'
+      - run: pnpm check-all
+      - run: pnpm test --runInBand
+      - run: pnpm --filter @anter/anter-adapter build
+      - run: pnpm --filter @anter/anter-adapter test --runInBand
+      - run: bash scripts/smoke-package.sh
       - run: npm publish --access public --provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

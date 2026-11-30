@@ -1,12 +1,12 @@
 # Examples Index
 
-This directory contains reference integration patterns for `@anter/ai-chat-sdk`.
+This directory contains reference integration patterns for `@anter-ai/ai-chat-sdk`.
 
 ## Available Patterns
 
 | Example Pattern                   | Description                                                                      | Link                                                                                                      |
 | --------------------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Runnable demo**                 | Private Vite app. `pnpm --filter @anter/ai-chat-sdk-demo dev`                    | [`demo/README.md`](./demo/README.md)                                                                      |
+| **Runnable demo**                 | Private Vite app. `pnpm --filter @anter-ai/ai-chat-sdk-demo dev`                 | [`demo/README.md`](./demo/README.md)                                                                      |
 | **Option A: Standalone ChatView** | Full chat view with messages and composer without sidebar menu or shell chrome   | [`standalone-chat-view.tsx`](./standalone-chat-view.tsx)                                                  |
 | **Option B: Minimal Custom Chat** | Direct composition of `ChatMessages` & `ChatComposer` for custom minimal layouts | [`minimal-custom-chat.tsx`](./minimal-custom-chat.tsx)                                                    |
 | **Reference Adapter**             | Standard reference adapter implementation using Fetch & EventSource streams      | [`packages/anter-adapter`](../packages/anter-adapter/README.md)                                           |
@@ -24,7 +24,7 @@ When building an embedded chat interface into an existing web app dashboard, use
 The `<ChatView />` component provides a clean message feed and input composer layout out of the box, without sidebar menus or shell headers.
 
 ```tsx
-import { ChatProvider, ChatView } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatView } from "@anter-ai/ai-chat-sdk";
 
 export function StandaloneChatPage() {
   return (
@@ -56,7 +56,7 @@ import {
   useArtifacts,
   useSources,
   useChat,
-} from "@anter/ai-chat-sdk";
+} from "@anter-ai/ai-chat-sdk";
 
 function MinimalChatInner() {
   const artifactsCtx = useArtifacts();

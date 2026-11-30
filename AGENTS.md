@@ -1,4 +1,4 @@
-# Agent Instructions & Project Context (`@anter/ai-chat-sdk`)
+# Agent Instructions & Project Context (`@anter-ai/ai-chat-sdk`)
 
 This document provides instructions and quick reference context for AI coding assistants working in this repository.
 

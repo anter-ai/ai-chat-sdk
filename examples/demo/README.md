@@ -3,12 +3,12 @@
 A private Vite app that renders `ChatShell` against an in-memory adapter. No API key and no server. The UI is the SDK. The answers are scripted.
 
 ```bash
-pnpm --filter @anter/ai-chat-sdk-demo dev
+pnpm --filter @anter-ai/ai-chat-sdk-demo dev
 ```
 
 Open http://localhost:5173.
 
-The dev server aliases `@anter/ai-chat-sdk` to `src/`, so a shell change shows up on refresh without a library rebuild.
+The dev server aliases `@anter-ai/ai-chat-sdk` to `src/`, so a shell change shows up on refresh without a library rebuild.
 
 ## Scenes
 
@@ -32,4 +32,4 @@ Starter cards and a few prompts pick the script:
 | Approve the tool action               | Approval card, then the rest of the answer |
 | `/summarize`                          | Local summary, no stream                   |
 
-`pnpm --filter @anter/ai-chat-sdk-demo check` typechecks this package. Screenshot capture is not part of `pnpm check-all`.
+`pnpm --filter @anter-ai/ai-chat-sdk-demo check` typechecks this package. Screenshot capture is not part of `pnpm check-all`.

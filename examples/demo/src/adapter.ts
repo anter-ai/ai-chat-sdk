@@ -8,8 +8,8 @@ import type {
   Session,
   SessionPatch,
   SessionWithMessages,
-} from "@anter/ai-chat-sdk";
-import type { ChatMessage, ToolApproval } from "@anter/ai-chat-sdk";
+} from "@anter-ai/ai-chat-sdk";
+import type { ChatMessage, ToolApproval } from "@anter-ai/ai-chat-sdk";
 import { seededSessions } from "./fixtures";
 import { buildScript, scriptForPrompt, type SseFrame } from "./scripts";
 

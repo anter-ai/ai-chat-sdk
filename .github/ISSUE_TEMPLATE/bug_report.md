@@ -30,7 +30,7 @@ If applicable, add screenshots to help explain your problem.
 
 ## Environment
 
-- SDK Version: `@anter/ai-chat-sdk@0.1.0`
+- SDK Version: `@anter-ai/ai-chat-sdk@0.1.0`
 - React Version: `19.0.0`
 - Browser / OS: [e.g., Chrome 120 / macOS 14.0]
 

@@ -1,5 +1,5 @@
-import type { ChatMessage, MessageSource, ToolApproval } from "@anter/ai-chat-sdk";
-import type { SessionWithMessages } from "@anter/ai-chat-sdk";
+import type { ChatMessage, MessageSource, ToolApproval } from "@anter-ai/ai-chat-sdk";
+import type { SessionWithMessages } from "@anter-ai/ai-chat-sdk";
 
 export const SOURCES_SESSION_ID = "session-sources";
 export const ARTIFACT_SESSION_ID = "session-artifact";

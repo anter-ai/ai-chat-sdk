@@ -1,5 +1,5 @@
 import React from "react";
-import { ChatProvider, ChatView, type ChatAdapter } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatView, type ChatAdapter } from "@anter-ai/ai-chat-sdk";
 
 interface StandaloneChatViewExampleProps {
   adapter: ChatAdapter;

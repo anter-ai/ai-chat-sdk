@@ -1,8 +1,8 @@
 # `@anter/anter-adapter`
 
-The official [Anter](https://anter.ai) backend adapter for [`@anter/ai-chat-sdk`](../ai-chat-sdk).
+The official [Anter](https://anter.ai) backend adapter for [`@anter-ai/ai-chat-sdk`](../ai-chat-sdk).
 
-This package is a concrete implementation of the `ChatAdapter` interface that connects the SDK to the Anter / Anter backend API. It lives as a sibling package so that `@anter/ai-chat-sdk` remains a truly generic, domain-agnostic SDK.
+This package is a concrete implementation of the `ChatAdapter` interface that connects the SDK to the Anter / Anter backend API. It lives as a sibling package so that `@anter-ai/ai-chat-sdk` remains a truly generic, domain-agnostic SDK.
 
 ---
 
@@ -14,10 +14,10 @@ This package is consumed as a monorepo workspace package. From any workspace app
 pnpm add @anter/anter-adapter
 ```
 
-It declares `@anter/ai-chat-sdk` as a **peer dependency** — install both in the consuming app:
+It declares `@anter-ai/ai-chat-sdk` as a **peer dependency** — install both in the consuming app:
 
 ```bash
-pnpm add @anter/ai-chat-sdk @anter/anter-adapter
+pnpm add @anter-ai/ai-chat-sdk @anter/anter-adapter
 ```
 
 ---
@@ -26,8 +26,8 @@ pnpm add @anter/ai-chat-sdk @anter/anter-adapter
 
 ```typescript
 import { AnterAdapter } from "@anter/anter-adapter";
-import { ChatProvider, ChatShell } from "@anter/ai-chat-sdk";
-import "@anter/ai-chat-sdk/styles.css";
+import { ChatProvider, ChatShell } from "@anter-ai/ai-chat-sdk";
+import "@anter-ai/ai-chat-sdk/styles.css";
 
 const adapter = new AnterAdapter({
   baseUrl: "/api/chat",

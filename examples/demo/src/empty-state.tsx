@@ -1,4 +1,4 @@
-import { ChatEmptyState, type StarterCard } from "@anter/ai-chat-sdk";
+import { ChatEmptyState, type StarterCard } from "@anter-ai/ai-chat-sdk";
 
 function CardIcon({ path }: { path: string }) {
   return (

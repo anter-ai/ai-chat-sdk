@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-We take security vulnerabilities seriously. If you discover a security issue in `@anter/ai-chat-sdk`, please report it responsibly.
+We take security vulnerabilities seriously. If you discover a security issue in `@anter-ai/ai-chat-sdk`, please report it responsibly.
 
 ### How to Report
 
@@ -34,7 +34,7 @@ We take security vulnerabilities seriously. If you discover a security issue in 
 
 ## Security Best Practices
 
-When integrating or contributing to `@anter/ai-chat-sdk`:
+When integrating or contributing to `@anter-ai/ai-chat-sdk`:
 
 - Never hardcode backend API keys, tokens, or credentials in client-side code.
 - Use secure authentication tokens (JWTs, session cookies) in custom adapters (`ChatAdapter`).

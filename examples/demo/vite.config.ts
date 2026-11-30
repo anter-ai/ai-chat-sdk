@@ -10,11 +10,11 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "@anter/ai-chat-sdk/styles.css",
+        find: "@anter-ai/ai-chat-sdk/styles.css",
         replacement: path.resolve(root, "../../src/styles/styles.css"),
       },
       {
-        find: "@anter/ai-chat-sdk",
+        find: "@anter-ai/ai-chat-sdk",
         replacement: path.resolve(root, "../../src/index.ts"),
       },
     ],

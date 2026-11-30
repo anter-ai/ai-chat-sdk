@@ -1,11 +1,11 @@
-# `@anter/ai-chat-sdk`
+# `@anter-ai/ai-chat-sdk`
 
-[![npm version](https://img.shields.io/npm/v/@anter/ai-chat-sdk.svg)](https://www.npmjs.com/package/@anter/ai-chat-sdk)
+[![npm version](https://img.shields.io/npm/v/@anter-ai/ai-chat-sdk.svg)](https://www.npmjs.com/package/@anter-ai/ai-chat-sdk)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 An industry-agnostic, embeddable AI chat SDK for React applications. Drop a fully-featured chat UI into any product — regardless of domain — by wiring up your own backend through a simple adapter interface.
 
-> ⚡ **See It Live in Action:** Try the local demo (`pnpm --filter @anter/ai-chat-sdk-demo dev` → `http://localhost:5173`) or **[visit anter.ai to try the live online demo →](https://anter.ai)**
+> ⚡ **See It Live in Action:** Try the local demo (`pnpm --filter @anter-ai/ai-chat-sdk-demo dev` → `http://localhost:5173`) or **[visit anter.ai to try the live online demo →](https://anter.ai)**
 
 ---
 
@@ -61,14 +61,14 @@ The SDK separates **UI and state** from **backend communication**. You supply an
 
 It ships in layered entry points so you can take exactly what you need:
 
-| Import path                             | What you get                                                                 |
-| --------------------------------------- | ---------------------------------------------------------------------------- |
-| `@anter/ai-chat-sdk`                    | Everything: UI components + headless hooks + extensions                      |
-| `@anter/ai-chat-sdk/ui`                 | UI components only (`ChatShell`, `ChatView`, `ChatWidget`, `RecordPanel`, …) |
-| `@anter/ai-chat-sdk/headless`           | Hooks and context only, no UI (`useChat`, `useArtifacts`, `useSources`, …)   |
-| `@anter/ai-chat-sdk/types`              | TypeScript type definitions only                                             |
-| `@anter/ai-chat-sdk/styles.css`         | Full stylesheet (includes CSS reset/base)                                    |
-| `@anter/ai-chat-sdk/styles-no-base.css` | Stylesheet without base resets                                               |
+| Import path                                | What you get                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| `@anter-ai/ai-chat-sdk`                    | Everything: UI components + headless hooks + extensions                      |
+| `@anter-ai/ai-chat-sdk/ui`                 | UI components only (`ChatShell`, `ChatView`, `ChatWidget`, `RecordPanel`, …) |
+| `@anter-ai/ai-chat-sdk/headless`           | Hooks and context only, no UI (`useChat`, `useArtifacts`, `useSources`, …)   |
+| `@anter-ai/ai-chat-sdk/types`              | TypeScript type definitions only                                             |
+| `@anter-ai/ai-chat-sdk/styles.css`         | Full stylesheet (includes CSS reset/base)                                    |
+| `@anter-ai/ai-chat-sdk/styles-no-base.css` | Stylesheet without base resets                                               |
 
 > **ESM only.** The package is built as ES modules. Configure your bundler accordingly (Vite, Next.js, Webpack 5+, etc. all support this out of the box).
 
@@ -98,13 +98,13 @@ The SDK treats React as a **peer dependency** — install it yourself in your ap
 
 ## Installation
 
-This package lives inside the monorepo as a workspace package. From any workspace app:
+After the first npm release, install the package with:
 
 ```bash
-pnpm add @anter/ai-chat-sdk
+pnpm add @anter-ai/ai-chat-sdk
 ```
 
-For external consumers, install straight from this repo — it is **not on npm yet**.
+Before the first npm release, consumers can install directly from this repository.
 The `prepare` script builds `dist/` at install time, so there is no extra step:
 
 ```bash
@@ -142,7 +142,7 @@ Copy the build config files alongside it (`tsup.config.ts`, `tsconfig.json`, `ts
 // your-app/package.json
 {
   "dependencies": {
-    "@anter/ai-chat-sdk": "workspace:*"
+    "@anter-ai/ai-chat-sdk": "workspace:*"
   }
 }
 ```
@@ -170,7 +170,7 @@ UPSTREAM_VERSION=$(node -p "require('$TEMP/package.json').version")
 echo "Done. Upstream version: $UPSTREAM_VERSION"
 echo "Next steps:"
 echo "  1. Review: git diff packages/ai-chat-sdk/src"
-echo "  2. Rebuild: pnpm --filter @anter/ai-chat-sdk build"
+echo "  2. Rebuild: pnpm --filter @anter-ai/ai-chat-sdk build"
 echo "  3. Smoke test: pnpm --filter your-app build"
 ```
 
@@ -192,13 +192,13 @@ To fix a bug or add a feature: open a PR on `anter-ai/ai-chat-sdk`, get it merge
 Import the stylesheet once at your app's root:
 
 ```typescript
-import "@anter/ai-chat-sdk/styles.css";
+import "@anter-ai/ai-chat-sdk/styles.css";
 ```
 
 If your app already has a CSS reset or base styles, use the no-base variant to avoid double-applying resets:
 
 ```typescript
-import "@anter/ai-chat-sdk/styles-no-base.css";
+import "@anter-ai/ai-chat-sdk/styles-no-base.css";
 ```
 
 ### 2. Implement a `ChatAdapter`
@@ -214,7 +214,7 @@ import type {
   SendMessageOptions,
   SessionList,
   SessionWithMessages,
-} from "@anter/ai-chat-sdk/types";
+} from "@anter-ai/ai-chat-sdk/types";
 
 class MyAdapter implements ChatAdapter {
   async createSession(config: SessionConfig): Promise<string> {
@@ -275,7 +275,7 @@ class MyAdapter implements ChatAdapter {
 ### 3. Wrap with `ChatProvider`
 
 ```tsx
-import { ChatProvider } from "@anter/ai-chat-sdk";
+import { ChatProvider } from "@anter-ai/ai-chat-sdk";
 import { MyAdapter } from "./my-adapter";
 
 const adapter = new MyAdapter();
@@ -302,7 +302,7 @@ export function App() {
 **Full-page chat shell:**
 
 ```tsx
-import { ChatShell } from "@anter/ai-chat-sdk";
+import { ChatShell } from "@anter-ai/ai-chat-sdk";
 
 export function ChatPage() {
   return <ChatShell />;
@@ -312,7 +312,7 @@ export function ChatPage() {
 **Floating corner widget:**
 
 ```tsx
-import { ChatWidget } from "@anter/ai-chat-sdk";
+import { ChatWidget } from "@anter-ai/ai-chat-sdk";
 import { useRouter } from "next/navigation";
 
 export function FloatingChat() {
@@ -651,7 +651,7 @@ If you prefer to style or disable the default trigger's disk-like orbit animatio
 A compact, dense side panel chat container designed for integration in split-screen grids or sidebar interfaces. It inherits its height from its parent (`height: 100%`) and internally runs its own state scope.
 
 ```tsx
-import { ChatSidepanel } from "@anter/ai-chat-sdk";
+import { ChatSidepanel } from "@anter-ai/ai-chat-sdk";
 
 <ChatSidepanel
   title="AI Sidekick"
@@ -684,7 +684,7 @@ import { ChatSidepanel } from "@anter/ai-chat-sdk";
 A pre-configured viewport splitter that wraps host content and splits the viewport horizontally using resizable panels. Under viewport widths `<= 1024px`, it automatically transitions to a slide-in overlay drawer with a backdrop.
 
 ```tsx
-import { ChatSidepanelLayout, ChatSidepanel } from "@anter/ai-chat-sdk";
+import { ChatSidepanelLayout, ChatSidepanel } from "@anter-ai/ai-chat-sdk";
 
 <ChatSidepanelLayout
   isOpen={isPanelOpen}
@@ -730,7 +730,7 @@ import { ChatSidepanelLayout, ChatSidepanel } from "@anter/ai-chat-sdk";
 The default empty state shown when no messages exist. Pass it via `emptyState` on `ChatShell` / `ChatWidget`, or render it standalone in a custom shell.
 
 ```tsx
-import { ChatEmptyState, type StarterCard } from "@anter/ai-chat-sdk";
+import { ChatEmptyState, type StarterCard } from "@anter-ai/ai-chat-sdk";
 import { Shield, FileSearch } from "lucide-react";
 
 const STARTER_CARDS: StarterCard[] = [
@@ -785,7 +785,7 @@ interface StarterCard {
 An iframe-based side panel for displaying an external record alongside the chat. Pass it to `ChatShell` via the `recordPanel` prop to replace the artifact panel.
 
 ```tsx
-import { RecordPanel } from "@anter/ai-chat-sdk";
+import { RecordPanel } from "@anter-ai/ai-chat-sdk";
 
 function MyShell() {
   const [activeRecord, setActiveRecord] = useState(null);
@@ -1135,7 +1135,7 @@ On the happy path, the backend strips this tag before sending content to the cli
 The slash command registry is a module-level singleton — register commands once and they appear in the `/` menu for all SDK instances on the page.
 
 ```typescript
-import { registerSlashCommand, getSlashCommandRegistry } from "@anter/ai-chat-sdk";
+import { registerSlashCommand, getSlashCommandRegistry } from "@anter-ai/ai-chat-sdk";
 
 registerSlashCommand({
   name: "/analyze",
@@ -1190,7 +1190,7 @@ async loadSlashCommands(): Promise<void> {
 The command palette surfaces arbitrary actions registered with `registerCommand`. Register inside a React component and clean up on unmount.
 
 ```typescript
-import { registerCommand, unregisterCommand } from "@anter/ai-chat-sdk";
+import { registerCommand, unregisterCommand } from "@anter-ai/ai-chat-sdk";
 import { useEffect } from "react";
 
 function MyFeature({ onExport }: { onExport: () => void }) {
@@ -1233,7 +1233,7 @@ Use a different prefix (e.g. `myapp:`, `plugin:`, `host:`) to avoid conflicts.
 Register custom renderers for non-standard artifact types. The registry maps artifact type strings to render functions.
 
 ```typescript
-import { registerArtifact } from '@anter/ai-chat-sdk';
+import { registerArtifact } from '@anter-ai/ai-chat-sdk';
 
 registerArtifact('mermaid', {
   detect: (content) => content.trim().startsWith('graph') || content.trim().startsWith('sequenceDiagram'),
@@ -1263,7 +1263,7 @@ Plugins let the host application inject React UI into named **slots** inside the
 Plugins are passed as the `plugins` prop on `<ChatProvider>` and are available throughout the SDK tree via `useChatContext()`.
 
 ```typescript
-import type { ChatPlugins } from "@anter/ai-chat-sdk";
+import type { ChatPlugins } from "@anter-ai/ai-chat-sdk";
 ```
 
 ### Available slots
@@ -1281,7 +1281,7 @@ Banners render as cards **stacked behind the composer**: the composer keeps its 
 Pass any React node as `composerActions`. Use the `ais-composer-footer-btn` CSS class if you want your button to match the built-in Tools button style.
 
 ```tsx
-import { ChatProvider } from "@anter/ai-chat-sdk";
+import { ChatProvider } from "@anter-ai/ai-chat-sdk";
 
 function MyApp() {
   return (
@@ -1329,7 +1329,7 @@ extraContextVariables        (highest — explicit per-message overrides)
 
 ```tsx
 // Inside any component that is a descendant of ChatProvider
-import { useChatContext } from "@anter/ai-chat-sdk";
+import { useChatContext } from "@anter-ai/ai-chat-sdk";
 
 function MyToggle() {
   const { setPersistentContextVariable } = useChatContext();
@@ -1355,7 +1355,7 @@ Here is a complete host-application plugin that adds an Extensions dropdown to t
 "use client";
 
 import { useState } from "react";
-import { useChatContext } from "@anter/ai-chat-sdk";
+import { useChatContext } from "@anter-ai/ai-chat-sdk";
 
 interface ExtensionsMenuProps {
   onImportQuestionnaire?: () => void;
@@ -1398,7 +1398,7 @@ export function ExtensionsMenu({ onImportQuestionnaire }: ExtensionsMenuProps) {
 
 ```tsx
 // host-app/chat-wrapper.tsx
-import { ChatProvider, ChatShell } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatShell } from "@anter-ai/ai-chat-sdk";
 import { ExtensionsMenu } from "./extensions-menu";
 
 export function ChatWrapper({ organizationId, onImportQuestionnaire }) {
@@ -1459,7 +1459,7 @@ sendMessage("Analyze this contract", undefined, undefined, {
 ### Setting the active context
 
 ```tsx
-import { useChatContext } from "@anter/ai-chat-sdk/headless";
+import { useChatContext } from "@anter-ai/ai-chat-sdk/headless";
 
 function ProjectPicker({ projects }) {
   const { setActiveContext, activeContextId, activeContextLabel } = useChatContext();
@@ -1516,8 +1516,8 @@ Use the headless layer to build fully custom UIs while keeping all state managem
 Both `ChatProvider` (config + adapter) and `ChatStateProvider` (conversation state) must be in the tree. `ChatStateProvider` is the inner provider that owns message state — `ChatShell` and `ChatWidget` create it for you, but headless usage requires it explicitly.
 
 ```tsx
-import { ChatProvider } from "@anter/ai-chat-sdk";
-import { ChatStateProvider, useChat } from "@anter/ai-chat-sdk/headless";
+import { ChatProvider } from "@anter-ai/ai-chat-sdk";
+import { ChatStateProvider, useChat } from "@anter-ai/ai-chat-sdk/headless";
 
 function MyCustomChat() {
   return (
@@ -1794,7 +1794,7 @@ The `subject` value is converted from kebab-case to Title Case for display (e.g.
 
 ## AnterAdapter
 
-The `AnterAdapter` is the official Anter backend adapter for this SDK. It lives in the sibling [`@anter/anter-adapter`](../packages/anter-adapter) package to keep this SDK generic and domain-agnostic.
+The `AnterAdapter` is the official Anter backend adapter for this SDK. Its [source is in this repository](https://github.com/anter-ai/ai-chat-sdk/tree/main/packages/anter-adapter) to keep the SDK generic and domain-agnostic. The adapter is not published to npm; copy or build it from that source before using the examples below.
 
 It implements the full run-lifecycle contract out of the box: `sendMessage` forwards the Stop button's abort signal, `cancelRun` cancels the execution server-side, and `getExecutionStream` reattaches to a live run after a dropped connection via the Anter agent-runner replay endpoint (`GET /v1/external/agent-runner/executions/:id/stream?resumeFrom=N`) — so long-running turns survive proxy idle timeouts automatically.
 
@@ -1864,7 +1864,7 @@ export const adapter = new AnterAdapter({
 
 This pattern works in any framework (Next.js, Vite, Remix, plain React) without importing auth libraries into the adapter file. The same pattern applies when writing a custom `ChatAdapter` from scratch.
 
-See the [`@anter/anter-adapter` README](../packages/anter-adapter/README.md) for full documentation including constructor options, auth wiring patterns, routing details, and Anter-specific methods.
+See the [`@anter/anter-adapter` README](https://github.com/anter-ai/ai-chat-sdk/tree/main/packages/anter-adapter#readme) for full documentation including constructor options, auth wiring patterns, routing details, and Anter-specific methods.
 
 ---
 
@@ -1873,7 +1873,7 @@ See the [`@anter/anter-adapter` README](../packages/anter-adapter/README.md) for
 ### Run Local Demo
 
 ```bash
-pnpm --filter @anter/ai-chat-sdk-demo dev   # Start Vite dev server on http://localhost:5173
+pnpm --filter @anter-ai/ai-chat-sdk-demo dev   # Start Vite dev server on http://localhost:5173
 ```
 
 ### Build
@@ -1946,7 +1946,7 @@ Under the hood, the SDK converts the JavaScript theme configuration properties i
 ### Example implementation
 
 ```tsx
-import { ChatProvider, ChatShell } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatShell } from "@anter-ai/ai-chat-sdk";
 import { MyAdapter } from "./my-adapter";
 
 const adapter = new MyAdapter();
@@ -2025,7 +2025,7 @@ Because `ChatWidget` is designed to support switching between standard widget vi
 - Provide a no-op function for the `onNavigate` callback.
 
 ```tsx
-import { ChatProvider, ChatWidget } from "@anter/ai-chat-sdk";
+import { ChatProvider, ChatWidget } from "@anter-ai/ai-chat-sdk";
 import { MyAdapter } from "./my-adapter";
 
 export default function App() {
@@ -2061,7 +2061,7 @@ import type {
   SessionList,
   SessionPatch,
   SessionWithMessages,
-} from "@anter/ai-chat-sdk/types";
+} from "@anter-ai/ai-chat-sdk/types";
 
 export class EphemeralChatAdapter implements ChatAdapter {
   private readonly streamUrl = "/api/v1/chat-stream";
@@ -2227,7 +2227,7 @@ Import `styles-no-base.css` in your React app entrypoint (instead of standard `s
 ```typescript
 // src/main.tsx
 import "./index.css"; // Your marketing site stylesheet
-import "@anter/ai-chat-sdk/styles-no-base.css"; // Isolated Chat Widget styles
+import "@anter-ai/ai-chat-sdk/styles-no-base.css"; // Isolated Chat Widget styles
 import App from "./App";
 ```
 
@@ -2310,10 +2310,10 @@ import type {
   LinkedRecord,
   // Extensions (re-exported from main entry)
   // StarterCard (from UI entry)
-} from "@anter/ai-chat-sdk/types";
+} from "@anter-ai/ai-chat-sdk/types";
 
 // StarterCard and RecordTag are exported from the main entry:
-import type { StarterCard, RecordTag } from "@anter/ai-chat-sdk";
+import type { StarterCard, RecordTag } from "@anter-ai/ai-chat-sdk";
 ```
 
 ---

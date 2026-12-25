@@ -4,7 +4,7 @@ This guide covers local environment setup, project scripts, testing, and contrib
 
 ## Prerequisites
 
-- **Node.js**: `^20.0.0` or higher
+- **Node.js**: `22.18` or higher
 - **pnpm**: `^9.0.0` or higher
 
 ```bash

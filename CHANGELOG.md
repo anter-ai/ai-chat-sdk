@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated dependencies. `eventsource-parser` moves to 4.x, which is ESM only, so the SDK now
+  declares Node.js 22.12 or later.
+
 ### Fixed
 
 - **Mobile overlay sidebar insets**: the phone drawer applied `env(safe-area-inset-top)`

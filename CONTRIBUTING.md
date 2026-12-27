@@ -54,7 +54,7 @@ If you're planning a large change, open an issue first. A quick alignment check 
 
 ### Prerequisites
 
-- **Node.js** 20 or later
+- **Node.js** 22.18 or later (required by the `tsup` build)
 - **pnpm** 9 or later (the build scripts use `pnpm`)
 
 ```bash

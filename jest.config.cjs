@@ -10,12 +10,29 @@ module.exports = {
   resolver: "ts-jest-resolver",
   transform: {
     "^.+\\.tsx?$": ["ts-jest", { useESM: true, tsconfig: "<rootDir>/tsconfig.jest.json" }],
+    // eventsource-parser 4 ships ESM only and the specs run as CommonJS, so compile it here.
+    "/node_modules/eventsource-parser/.+\\.js$": [
+      "ts-jest",
+      {
+        diagnostics: false,
+        tsconfig: {
+          allowJs: true,
+          module: "commonjs",
+          moduleResolution: "node",
+          target: "ES2022",
+          isolatedModules: true,
+          ignoreDeprecations: "6.0",
+        },
+      },
+    ],
   },
   moduleNameMapper: {
     "^(\\.{1,2}/.*)\\.js$": "$1",
   },
+  // Two patterns because pnpm resolves packages through node_modules/.pnpm/<name>@<version>/.
   transformIgnorePatterns: [
-    "node_modules/(?!(react-markdown|remark-gfm|micromark|devlop|vfile|unist|unified|bail|is-plain-obj|trough|decode-named-character-reference|character-entities|property-information|hast-util-whitespace|space-separated-tokens|comma-separated-tokens|vfile-message|mdast-util-from-markdown|mdast-util-to-string|ccount|mdast-util-find-and-replace|mdast-util-gfm-autolink-literal|mdast-util-gfm-footnote|mdast-util-gfm-strikethrough|mdast-util-gfm-table|mdast-util-gfm-task-list-item|mdast-util-gfm|markdown-table|escape-string-regexp)/)",
+    "/node_modules/(?!(\\.pnpm|eventsource-parser)/)",
+    "/node_modules/\\.pnpm/(?!eventsource-parser@)",
   ],
   testMatch: ["**/*.test.ts", "**/*.spec.ts", "**/*.test.tsx", "**/*.spec.tsx"],
 };
